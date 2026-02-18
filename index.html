@@ -1,0 +1,450 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Qaraqalpaq asxanasi</title>
+  <style>
+    :root{
+      --accent:#d97706;
+      --muted:#6b7280;
+      --card:#ffffff;
+      --bg:#fbfbff;
+      --glass:rgba(255,255,255,0.85);
+    }
+    *{box-sizing:border-box}
+    body{
+      font-family:Inter, Arial, sans-serif;
+      margin:0;
+      background:linear-gradient(180deg,#fbfbff 0%,#eef2ff 100%);
+      color:#111;
+    }
+    header{
+      background:linear-gradient(90deg,#ef4444,#fb923c);
+      color:#fff;
+      padding:18px 20px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+    }
+    header h1{font-size:18px;margin:0;display:flex;align-items:center;gap:10px}
+    .container{max-width:1200px;margin:18px auto;padding:0 16px}
+    .grid{display:grid;grid-template-columns:1fr 380px;gap:20px}
+    /* Section banner */
+    .section-banner{
+      position:relative;
+      border-radius:12px;
+      overflow:hidden;
+      margin:6px 0 14px 0;
+      box-shadow:0 6px 20px rgba(16,24,40,0.06);
+    }
+    .section-banner img{width:100%;height:120px;object-fit:cover;display:block;filter:contrast(1.05) saturate(1.05)}
+    .section-banner .banner-title{
+      position:absolute;left:16px;bottom:12px;color:#fff;font-weight:800;background:linear-gradient(90deg,rgba(0,0,0,0.28),rgba(0,0,0,0.06));padding:8px 12px;border-radius:10px;font-size:18px;
+      transform:translateY(10px);opacity:0;animation:slideUp .7s forwards;
+    }
+    @keyframes slideUp{to{transform:translateY(0);opacity:1}}
+    /* Menu cards */
+    .menu{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
+    .card{
+      background:var(--card);
+      padding:12px;
+      border-radius:12px;
+      box-shadow:0 8px 20px rgba(16,24,40,0.06);
+      transition:transform .22s ease, box-shadow .22s;
+      overflow:hidden;
+      position:relative;
+    }
+    .card:hover{transform:translateY(-6px) scale(1.02);box-shadow:0 18px 40px rgba(16,24,40,0.12)}
+    .card img{width:100%;height:140px;object-fit:cover;border-radius:8px}
+    .card h3{margin:8px 0 4px;font-size:16px;display:flex;justify-content:space-between;gap:8px;align-items:center}
+    .price{color:var(--accent);font-weight:800}
+    .meta{font-size:13px;color:var(--muted)}
+    .tags{font-size:12px;color:#6b7280;margin-top:8px}
+    .actions{display:flex;gap:8px;align-items:center;margin-top:10px}
+    .btn{background:var(--accent);color:#fff;padding:8px 10px;border-radius:8px;border:0;cursor:pointer}
+    .btn.ghost{background:transparent;color:var(--accent);border:1px solid rgba(0,0,0,0.06)}
+    .ribbon{
+      position:absolute;top:12px;left:12px;background:linear-gradient(90deg,#f97316,#ef4444);color:#fff;padding:6px 8px;border-radius:8px;font-weight:700;font-size:13px;box-shadow:0 6px 14px rgba(239,68,68,0.12)
+    }
+    /* aside cart */
+    aside{position:relative}
+    .cart{position:sticky;top:20px;background:var(--glass);backdrop-filter:blur(6px);padding:14px;border-radius:12px;border:1px solid rgba(0,0,0,0.04)}
+    .cart h3{margin:0 0 8px}
+    .cart-items{max-height:360px;overflow:auto;margin-bottom:8px}
+    .cart-row{display:flex;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px dashed #f1f5f9}
+    .qty{display:flex;gap:8px;align-items:center}
+    input[type=number]{width:56px;padding:6px;border-radius:6px;border:1px solid #e6eef8}
+    input[type=text], input[type=tel]{width:100%;padding:8px;border-radius:8px;border:1px solid #eef2ff;margin-top:6px}
+    label{display:block;font-size:14px;margin-top:8px}
+    .paymethods{display:flex;flex-direction:column;gap:8px;margin-top:8px}
+    .pm{display:flex;align-items:center;gap:10px;padding:8px;border-radius:8px;border:1px solid #eef2ff}
+    footer{margin:28px 0;text-align:center;color:var(--muted)}
+    /* small screens */
+    @media (max-width:980px){.grid{grid-template-columns:1fr}.cart{position:static}}
+    /* subtle animations */
+    .fade-in{animation:fadeIn .6s ease both}
+    @keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+    .bounce{animation:bounce .9s ease;}
+    @keyframes bounce{0%{transform:translateY(0)}50%{transform:translateY(-6px)}100%{transform:none}}
+    .live-badge{display:inline-block;padding:6px 10px;border-radius:999px;background:linear-gradient(90deg,#34d399,#10b981);color:#fff;font-weight:600;box-shadow:0 6px 18px rgba(16,185,129,0.12);}
+    .toast{position:fixed;right:18px;bottom:18px;background:#111;color:#fff;padding:10px 12px;border-radius:8px;box-shadow:0 10px 30px rgba(2,6,23,0.4);z-index:9999}
+    .note{font-size:13px;color:var(--muted);margin-top:8px}
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🍽 Qaraqalpaq milliy asxanasi</h1>
+    <div class="meta">Yetkazib berish: <strong>30–45 min</strong></div>
+  </header>
+
+  <main class="container">
+    <div class="grid">
+      <section id="menu-section">
+        <!-- Banners va menu bo'limlari JS tomonidan joylanadi -->
+      </section>
+
+      <aside>
+        <div class="cart" aria-live="polite">
+          <h3>Savatcha (<span id="count">0</span>)</h3>
+          <div class="cart-items" id="cartItems"><div class="meta">Savatcha bo‘sh</div></div>
+
+          <div>
+            <label>Ismingiz</label>
+            <input id="name" type="text" placeholder="Ism">
+            <label>Telefon</label>
+            <input id="phone" type="tel" placeholder="+998901234567">
+            <label>Manzil</label>
+            <input id="address" type="text" placeholder="Tuman, ko‘cha, uy">
+          </div>
+
+          <div style="margin-top:10px;display:flex;justify-content:space-between;align-items:center">
+            <div class="meta">Jami:</div>
+            <div style="font-weight:800" id="total">0 so'm</div>
+          </div>
+
+          <div style="margin-top:10px">
+            <label>To‘lov usuli</label>
+            <div class="paymethods">
+              <label class="pm"><input type="radio" name="pay" value="cash" checked> Naqd (yetkazib berishda)</label>
+              <label class="pm"><input type="radio" name="pay" value="click"> Click (mobil bank)</label>
+            </div>
+            <div class="note">Click: demo rejim. Haqiqiy Click integratsiyasi uchun API ma'lumotlarini bering.</div>
+          </div>
+
+          <div style="display:flex;gap:8px;margin-top:12px">
+            <button class="btn" id="placeOrder">Buyurtma berish</button>
+            <button class="btn ghost" id="clearCart">Tozalash</button>
+          </div>
+
+          <div id="orderResult" style="margin-top:10px;font-size:14px"></div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer>
+    <small>© O'zbekTaom — 2025. Demo menyu.</small>
+  </footer>
+
+  <script>
+    // ============================
+    // KENGAYTIRILGAN MENU (50 ta)
+    // har item: id,category,name,price,desc,img,tags
+    // ============================
+    const menuData = [
+      // ASOSIY TAOMLAR (1-15)
+      {id:1, category:"Asosiy taomlar", name:"Lag'mon", price:28000, desc:"Qo‘l cho‘zilgan xamir, sabzavot va go‘sht.", img:"https://avatars.mds.yandex.net/i?id=55e0fa2e29bd370c8de24fb7d020db7053183e5b-13216520-images-thumbs&n=13", tags:["milliy","issiq"]},
+      {id:2, category:"Asosiy taomlar", name:"Qovurma lag'mon", price:30000, desc:"Qovurilgan lag'mon yangi sabzavot bilan.", img:"https://avatars.mds.yandex.net/i?id=d179d0a415dbe84162d30e1227943d31839023d0-4118910-images-thumbs&n=13", tags:["qovurma"]},
+      {id:3, category:"Asosiy taomlar", name:"Dimlama", price:30000, desc:"Go‘sht va sabzavot aralashmasi.", img:"https://avatars.mds.yandex.net/i?id=c40bc437f4f009ce31cbefa53868418441d0db34-9848488-images-thumbs&n=13", tags:["oilaviy"]},
+      {id:4, category:"Asosiy taomlar", name:"Sho‘rva", price:22000, desc:"Milliy sho‘rva, issiq va to‘yimli.", img:"https://avatars.mds.yandex.net/i?id=f6a19d08821b8fbdfd3e54db8e36db680256aa52-2982087-images-thumbs&n=13", tags:["issiq"]},
+      {id:5, category:"Asosiy taomlar", name:"Manti (5 dona)", price:26000, desc:"Bug‘da pishgan manti, maxsus sous bilan.", img:"https://avatars.mds.yandex.net/i?id=4e578ab9ad6e4c42d384190764f4c8da8e187b53-16333491-images-thumbs&n=13", tags:["bug‘da"]},
+      {id:6, category:"Asosiy taomlar", name:"Chuchvara", price:24000, desc:"Qaynatilgan chuchvara, yogurt bilan.", img:"https://avatars.mds.yandex.net/i?id=9248236d78a93f9b1c30f6debfb99e04bf6d71a7-10505679-images-thumbs&n=13", tags:["milliy"]},
+      {id:7, category:"Asosiy taomlar", name:"Qozon kabob", price:35000, desc:"Go‘sht, kartoshka va ziravorlardan.", img:"https://avatars.mds.yandex.net/i?id=78165d235642b6f9cb9f774d4e52e957121c4d4d-4575688-images-thumbs&n=13", tags:["kabob"]},
+      {id:8, category:"Asosiy taomlar", name:"Tovuq qovurma", price:26000, desc:"Tovuq go‘shti sabzavot bilan.", img:"https://avatars.mds.yandex.net/i?id=4cb7ed01e918fe649a45fef11e7f9cb1cb08123d-10910368-images-thumbs&n=13", tags:["tovuq"]},
+      {id:9, category:"Asosiy taomlar", name:"Pasta Alfredo", price:33000, desc:"Qaymoqli sous, tovuq bo‘lagi bilan.", img:"https://avatars.mds.yandex.net/i?id=4924469545d941227b81d7726934d579bc7e0cfb-9232652-images-thumbs&n=13", tags:["italyancha"]},
+      {id:10, category:"Asosiy taomlar", name:"Steyk", price:60000, desc:"Sariq sarmoyali mol go‘shti steyk.", img:"https://avatars.mds.yandex.net/i?id=0084ab4905aa3fd1b2eb164e648489b37cda992e-5231672-images-thumbs&n=13", tags:["go‘sht"]},
+      {id:11, category:"Asosiy taomlar", name:"Palov (oila uchun)", price:55000, desc:"An'anaviy palov, qizil sabzavotlar bilan.", img:"https://avatars.mds.yandex.net/i?id=0f28da9fa7f64417a292c10924894feb2d133c69-5216254-images-thumbs&n=13", tags:["milliy"]},
+      {id:12, category:"Asosiy taomlar", name:"Beshbarmak", price:42000, desc:"Qo‘l bilan tayyorlangan beshbarmak.", img:"https://avatars.mds.yandex.net/i?id=b48551701db2de214d887548e1086fcfc5931df0-5685877-images-thumbs&n=13", tags:["milliy"]},
+      {id:13, category:"Asosiy taomlar", name:"Oshqovoq qovurmasi", price:24000, desc:"Oshqovoq va sabzavot qovurmasi.", img:"https://avatars.mds.yandex.net/i?id=7ab3604efbb79b4a57039311afc8fe6f05b7921d-4229812-images-thumbs&n=13", tags:["vegetarian"]},
+      {id:14, category:"Asosiy taomlar", name:"Baked salmon", price:52000, desc:"Baliq filosi sous bilan pishirilgan.", img:"https://avatars.mds.yandex.net/i?id=477904ec54f7d49435f562f01c77c39c1682303e-10840543-images-thumbs&n=13", tags:["baliq"]},
+      {id:15, category:"Asosiy taomlar", name:"Shashlik (3 dona)", price:37000, desc:"Ustaxon usulida pishirilgan shashlik.", img:"https://avatars.mds.yandex.net/i?id=c3e9d644f6ff3cfc2e23b53912de369bcbf4d7a4-5232187-images-thumbs&n=13", tags:["kabob"]},
+
+      // SALATLAR (16-23)
+      {id:16, category:"Salatlar", name:"Sezar salati", price:20000, desc:"Tovuq, kruton va parmezan.", img:"https://avatars.mds.yandex.net/i?id=14c5b832f15aedf3a0f7fe725a3505f27e96f3e4deb59729-10238586-images-thumbs&n=13", tags:["salat"]},
+      {id:17, category:"Salatlar", name:"Grecheskiy", price:18000, desc:"Pomidor, bodring, zaytun.", img:"https://avatars.mds.yandex.net/i?id=5f0efb029589ab3b16bcb1ef4f5775a603fa0ced-10996732-images-thumbs&n=13", tags:["yengil"]},
+      {id:18, category:"Salatlar", name:"Olivye", price:16000, desc:"Tovuq, kartoshka, mayonez.", img:"https://avatars.mds.yandex.net/i?id=0240069f8fdc60800aa94812cc846c23900da3bc-5235436-images-thumbs&n=13", tags:["klassik"]},
+      {id:19, category:"Salatlar", name:"Vinegret", price:15000, desc:"Lavlagi, sabzi, kartoshka aralashmasi.", img:"https://i.ytimg.com/vi/DjIH9BQTLbw/maxresdefault.jpg", tags:["vitamin"]},
+      {id:20, category:"Salatlar", name:"Achchiq koreys salati", price:12000, desc:"Achchiq sabzavotlardan.", img:"https://avatars.mds.yandex.net/i?id=da75254e75e23a7ff721ba751f1167fc50bb637a-5658951-images-thumbs&n=13", tags:["achchiq"]},
+      {id:21, category:"Salatlar", name:"Caprese", price:19000, desc:"Pomidor, mozzarella, reyhan.", img:"https://avatars.mds.yandex.net/i?id=6a5ebfeb52ef6857bd8c301f9819a4d41539e168-5192183-images-thumbs&n=13", tags:["italyan"]},
+      {id:22, category:"Salatlar", name:"Tun salati", price:21000, desc:"Tuna, salat barglari, sous.", img:"https://avatars.mds.yandex.net/i?id=fc1d12b87ccb5a2587736b09d0ceed8b6a20797e-3922135-images-thumbs&n=13", tags:["baliq"]},
+      {id:23, category:"Salatlar", name:"Kinoa salati", price:23000, desc:"Qinao, sabzavot va yong'oq.", img:"https://avatars.mds.yandex.net/i?id=574780d9663919e771c522267e9b0e8e5b8557fe-4077743-images-thumbs&n=13", tags:["veg"]},
+
+      // FAST FOOD (24-31)
+      {id:24, category:"Fast food", name:"Classic Burger", price:26000, desc:"Mol go‘sht patty va pishloq.", img:"https://avatars.mds.yandex.net/i?id=11754bd0236ddf23c8d903336ee520904c1aa74c-9848644-images-thumbs&n=13", tags:["fastfood"]},
+      {id:25, category:"Fast food", name:"Cheeseburger XL", price:30000, desc:"Ikki qavatli pishloqli burger.", img:"https://avatars.mds.yandex.net/i?id=58322bf7f4255212e65e7cb74ece3974ccbd7927-4076377-images-thumbs&n=13", tags:["fastfood"]},
+      {id:26, category:"Fast food", name:"Shaurma (classic)", price:24000, desc:"Tovuq yoki mol go‘shti bilan.", img:"https://avatars.mds.yandex.net/i?id=cac95c46afaf112e6cc5ecf819c7c60b66408109-9106994-images-thumbs&n=13", tags:["street"]},
+      {id:27, category:"Fast food", name:"Lavash doner", price:25000, desc:"Doner lavash, sous bilan.", img:"https://avatars.mds.yandex.net/i?id=38710252d02f4b1b73419d8d4d9de460418ad553-13307699-images-thumbs&n=13", tags:["kebab"]},
+      {id:28, category:"Fast food", name:"Pizza Margherita (small)", price:32000, desc:"Pomidor, mozzarella, reyhan.", img:"https://avatars.mds.yandex.net/i?id=ffec0dc6e8ffef715e516f7df672ee3515442860-12495433-images-thumbs&n=13", tags:["pizza"]},
+      {id:29, category:"Fast food", name:"Kartoshka fri (katta)", price:12000, desc:"Qovurilgan kartoshka.", img:"https://avatars.mds.yandex.net/i?id=b6bf188edd70811f779783d3fe912cb73a034c94-16484820-images-thumbs&n=13", tags:["snack"]},
+      {id:30, category:"Fast food", name:"Hot-dog Classic", price:15000, desc:"Sosiska va sous.", img:"https://avatars.mds.yandex.net/i?id=fb20c70874ae593470d2260f26ca66918a43516d-12900286-images-thumbs&n=13", tags:["street"]},
+      {id:31, category:"Fast food", name:"Tovuq tenders", price:22000, desc:"Tovuq pankolatilar bilan.", img:"https://avatars.mds.yandex.net/i?id=7f04bf69ae37a38b90b688a2943a482d3d77083c-12727843-images-thumbs&n=13", tags:["fastfood"]},
+
+      // ICHIMLIKLAR (32-37)
+      {id:32, category:"Ichimliklar", name:"Cola 0.5L", price:8000, desc:"Sovuq gazli ichimlik.", img:"https://avatars.mds.yandex.net/i?id=4429d718e874fab9a46f52f116c498a644bf3143-4575531-images-thumbs&n=13", tags:["ichimlik"]},
+      {id:33, category:"Ichimliklar", name:"Fanta 0.5L", price:8000, desc:"Sovuq gazli ichimlik.", img:"https://avatars.mds.yandex.net/i?id=dee17b842b4d2d68c2e93640fc9fae4f25ee0017-4413591-images-thumbs&n=13", tags:["ichimlik"]},
+      {id:34, category:"Ichimliklar", name:"Choy (qora)", price:5000, desc:"Issiq qora choy.", img:"https://avatars.mds.yandex.net/i?id=ed8d306d2b8ed9a002a7b15903578b2ad95a828e-16931118-images-thumbs&n=13", tags:["issiq"]},
+      {id:35, category:"Ichimliklar", name:"Kofe Americano", price:15000, desc:"Kuchli kofe.", img:"https://avatars.mds.yandex.net/i?id=198508d260383b4a00fb1fc6fa80047dcfa6f81b-7543165-images-thumbs&n=13", tags:["kofe"]},
+      {id:36, category:"Ichimliklar", name:"Smoothie (olma-ban)", price:14000, desc:"Tabiiy smoothie.", img:"https://avatars.mds.yandex.net/i?id=925470eb9bf396e3adff720911fcbe7e66db7229-7757111-images-thumbs&n=13", tags:["tabiiy"]},
+      {id:37, category:"Ichimliklar", name:"Mineral suv 0.5L", price:6000, desc:"Suv.", img:"https://avatars.mds.yandex.net/i?id=765fa25634ea30d3ba50cd7da84d893b0000930e-5293853-images-thumbs&n=13", tags:["suv"]},
+
+      // DESERTLAR (38-44)
+      {id:38, category:"Shirinliklar", name:"Medovik", price:18000, desc:"Asalli tort.", img:"https://avatars.mds.yandex.net/i?id=eee9747a0d5ada1a4aa57c5c90e79be72e6a5d8d-4080015-images-thumbs&n=13", tags:["shirin"]},
+      {id:39, category:"Shirinliklar", name:"Cheesecake", price:22000, desc:"Yumshoq pishloqli tort.", img:"https://avatars.mds.yandex.net/i?id=91004d475f5eb93b257b05f1ccd56e4798a68236-5279994-images-thumbs&n=13", tags:["shirin"]},
+      {id:40, category:"Shirinliklar", name:"Tiramisu", price:26000, desc:"Kofeli desert.", img:"https://avatars.mds.yandex.net/i?id=7b1157f924ad75ee6fba48b155a3e04f7af89cd9-4598782-images-thumbs&n=13", tags:["italyancha"]},
+      {id:41, category:"Shirinliklar", name:"Muzqaymoq (3 ta)", price:10000, desc:"Vanil, shokolad, strawberry.", img:"https://avatars.mds.yandex.net/i?id=c0ce678b3f845ff63e092dcef55032f62d26de72-9657618-images-thumbs&n=13", tags:["sovuq"]},
+      {id:42, category:"Shirinliklar", name:"Napoleon", price:17000, desc:"Xamirli napoleon torti.", img:"https://avatars.mds.yandex.net/i?id=f01af7509469d7dd686727fad5960ae8deebcc92-4290971-images-thumbs&n=13", tags:["klassik"]},
+      {id:43, category:"Shirinliklar", name:"Keks assorti", price:9000, desc:"Mayda kekslar.", img:"https://avatars.mds.yandex.net/i?id=5a636f75921b0e98aa95a21ca7f6da338c7e05bb-13200921-images-thumbs&n=13", tags:["shirin"]},
+      {id:44, category:"Shirinliklar", name:"Pancake", price:15000, desc:"Asal va mevalar bilan.", img:"https://avatars.mds.yandex.net/i?id=d33c37591e548cd13ecef44a62b15a322ff55037-4075131-images-thumbs&n=13", tags:["breakfast"]},
+
+      // NON MAHSULOTLARI (45-50)
+      {id:45, category:"Non mahsulotlari", name:"Bulochka (3 dona)", price:6000, desc:"Yangi pishgan bulochka.", img:"https://avatars.mds.yandex.net/i?id=b70421f01dc9b05dff6e455ea94cb3b665551daf-5205578-images-thumbs&n=13", tags:["non"]},
+      {id:46, category:"Non mahsulotlari", name:"Lepeshka", price:4000, desc:"Qo‘l ishlab chiqilgan lepeshka.", img:"https://avatars.mds.yandex.net/i?id=2ce4152c1f63a1809165350d12c00bbc396089cb-16497929-images-thumbs&n=13", tags:["non"]},
+      {id:47, category:"Non mahsulotlari", name:"Korenek", price:7000, desc:"Pomidorli non.", img:"https://avatars.mds.yandex.net/i?id=6a092764b729ef82d680716193f86a6140de4a31-4688474-images-thumbs&n=13", tags:["non"]},
+      {id:48, category:"Non mahsulotlari", name:"Tandir non (kichik)", price:3000, desc:"Tandir uslubidagi non.", img:"https://avatars.mds.yandex.net/i?id=894c28d22771af2f6a49e23beea9972d56343283-10231550-images-thumbs&n=13", tags:["non"]},
+      {id:49, category:"Non mahsulotlari", name:"Baget", price:5000, desc:"Yevropa uslubidagi baget.", img:"https://avatars.mds.yandex.net/i?id=864cab2b190d4eca541c0a61991ab5d0ceb543f2-5236397-images-thumbs&n=13", tags:["non"]},
+      {id:50, category:"Non mahsulotlari", name:"Xachapuri", price:16000, desc:"Gurmancha non, pishloq bilan.", img:"https://avatars.mds.yandex.net/i?id=e38392e4b1cdfb1223560b900e5ea794508ed357-8567811-images-thumbs&n=13", tags:["non"]}
+    ];
+
+    // ORDER of categories and banners
+    const categories = [
+      {key:"Asosiy taomlar", title:"🔥 Asosiy taomlar", banner:"https://avatars.mds.yandex.net/i?id=11898a261823fc2ca46023cbeebdce2059fed669-12247908-images-thumbs&n=13"},
+      {key:"Salatlar", title:"🥗 Salatlar", banner:"https://avatars.mds.yandex.net/i?id=17c87d126e78fea66a8f788323f39e61eb89c517-4937208-images-thumbs&n=13"},
+      {key:"Fast food", title:"🍔 Fast food", banner:"https://avatars.mds.yandex.net/i?id=502f30e159ee0ad1447e64fe077484cb80360a4b-8179254-images-thumbs&n=13"},
+      {key:"Ichimliklar", title:"🥤 Ichimliklar", banner:"https://avatars.mds.yandex.net/i?id=17358b2f2967a9b4787c6ae1e1cf9c543b3e046f-5293214-images-thumbs&n=13"},
+      {key:"Shirinliklar", title:"🍰 Shirinliklar", banner:"https://avatars.mds.yandex.net/i?id=6160429ce64906e8c9f23ebd3ae2e10c3294afa4-10735006-images-thumbs&n=13"},
+      {key:"Non mahsulotlari", title:"🥖 Non mahsulotlari", banner:"https://avatars.mds.yandex.net/i?id=fca5cd43de236af3c8c62269939c7f56ec188a8d-5882727-images-thumbs&n=13"}
+    ];
+
+    // helper
+    function fmt(n){ return new Intl.NumberFormat('ru-RU').format(n) + " so'm"; }
+    function escapeHtml(s){ if(!s) return ''; return String(s).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])); }
+
+    // Render grouped menu with banners
+    const menuSection = document.getElementById('menu-section');
+
+    function renderFullMenu(){
+      menuSection.innerHTML = '';
+      categories.forEach(cat=>{
+        // banner
+        const banner = document.createElement('div');
+        banner.className = 'section-banner fade-in';
+        banner.innerHTML = `<img src="${cat.banner}" alt="${cat.title}"><div class="banner-title">${cat.title}</div>`;
+        menuSection.appendChild(banner);
+
+        // section container
+        const secWrap = document.createElement('div');
+        secWrap.className = 'fade-in';
+        // section heading with small description
+        const heading = document.createElement('div');
+        heading.style.display = 'flex';
+        heading.style.justifyContent='space-between';
+        heading.style.alignItems='center';
+        heading.style.margin='8px 0';
+        heading.innerHTML = `<h2 style="margin:0">${cat.title}</h2><div style="color:var(--muted)">${getCountByCategory(cat.key)} ta taom</div>`;
+        secWrap.appendChild(heading);
+
+        // menu grid filtered
+        const grid = document.createElement('div');
+        grid.className = 'menu';
+        menuData.filter(i=>i.category===cat.key).forEach(it=>{
+          const card = document.createElement('article');
+          card.className = 'card';
+          // optionally add ribbon for new/popular
+          let ribbon = '';
+          if(it.tags && it.tags.includes('milliy')) ribbon = `<div class="ribbon">Milliy</div>`;
+          card.innerHTML = `
+            ${ribbon}
+            <img src="${it.img}" alt="${escapeHtml(it.name)}">
+            <h3>${escapeHtml(it.name)} <span class="price">${fmt(it.price)}</span></h3>
+            <div class="meta">${escapeHtml(it.desc)}</div>
+            <div class="tags">${(it.tags||[]).map(t=>`#${t}`).join(' ')}</div>
+            <div class="actions">
+              <input type="number" min="1" value="1" id="q_${it.id}" style="width:70px;padding:6px;border-radius:6px;border:1px solid #e6eef8">
+              <button class="btn" onclick="addToCart(${it.id})">Savatchaga qo'sh</button>
+              <button class="btn ghost" onclick="quickOrder(${it.id})">Buyurtma (tez)</button>
+            </div>
+          `;
+          grid.appendChild(card);
+        });
+
+        secWrap.appendChild(grid);
+        menuSection.appendChild(secWrap);
+      });
+    }
+
+    function getCountByCategory(catKey){
+      return menuData.filter(i=>i.category===catKey).length;
+    }
+
+    // CART logic (same as old, adjusted for new render)
+    const cartItemsEl = document.getElementById('cartItems');
+    const totalEl = document.getElementById('total');
+    const countEl = document.getElementById('count');
+    const orderResult = document.getElementById('orderResult');
+
+    let cart = {};
+
+    function updateCartDisplay(){
+      const keys = Object.keys(cart);
+      const totalQty = keys.reduce((s,k)=> s + (cart[k].qty||0), 0);
+      countEl.textContent = totalQty;
+
+      if(keys.length === 0){
+        cartItemsEl.innerHTML = `<div class="meta">Savatcha bo‘sh</div>`;
+        totalEl.textContent = "0 so'm";
+        return;
+      }
+
+      cartItemsEl.innerHTML = '';
+      let total = 0;
+
+      keys.forEach(id=>{
+        const it = cart[id];
+        total += it.qty * it.price;
+
+        const row = document.createElement('div');
+        row.className = 'cart-row';
+        row.innerHTML = `
+          <div style="flex:1">
+            <div style="font-weight:700">${escapeHtml(it.name)}</div>
+            <div class="meta">${fmt(it.price)} x ${it.qty}</div>
+          </div>
+          <div class="qty">
+            <button onclick="changeQty(${id}, -1)" class="btn ghost">-</button>
+            <div style="min-width:20px;text-align:center">${it.qty}</div>
+            <button onclick="changeQty(${id}, 1)" class="btn">+</button>
+            <button onclick="removeItem(${id})" class="btn ghost">o‘chirish</button>
+          </div>
+        `;
+        cartItemsEl.appendChild(row);
+      });
+
+      totalEl.textContent = fmt(total);
+    }
+
+    function addToCart(id){
+      const qEl = document.getElementById('q_' + id);
+      const qty = Math.max(1, parseInt(qEl.value) || 1);
+      const item = menuData.find(m => m.id === id);
+      if(!item) return;
+      if(!cart[id]) cart[id] = {...item, qty:0};
+      cart[id].qty += qty;
+      updateCartDisplay();
+      showToast('Savatchaga qo‘shildi: ' + item.name);
+    }
+
+    function quickOrder(id){
+      if(!cart[id]){ const it = menuData.find(m=>m.id===id); if(!it) return; cart[id] = {...it, qty:1}; }
+      document.getElementById('name').focus();
+      updateCartDisplay();
+    }
+
+    function changeQty(id, delta){
+      if(!cart[id]) return;
+      cart[id].qty += delta;
+      if(cart[id].qty <= 0) delete cart[id];
+      updateCartDisplay();
+    }
+
+    function removeItem(id){
+      if(cart[id]) delete cart[id];
+      updateCartDisplay();
+    }
+
+    function clearCart(){
+      cart = {};
+      updateCartDisplay();
+    }
+    document.getElementById('clearCart').addEventListener('click', clearCart);
+
+    // validation
+    function validateOrder(){
+      const name = document.getElementById('name').value.trim();
+      const phone = document.getElementById('phone').value.trim();
+      const address = document.getElementById('address').value.trim();
+      if(Object.keys(cart).length === 0){
+        orderResult.textContent = 'Savatcha bo‘sh.';
+        return false;
+      }
+      if(name.length < 2){ orderResult.textContent = 'Iltimos ism kiriting.'; return false; }
+      if(!/^\+?\d{9,15}$/.test(phone)){ orderResult.textContent = 'Telefon raqamni to‘g‘ri kiriting (misol: +998901234567).'; return false; }
+      if(address.length < 5){ orderResult.textContent = 'Iltimos manzilni kiriting.'; return false; }
+      orderResult.textContent = '';
+      return true;
+    }
+
+    // place order (Click demo + Naqd)
+    function placeOrder(){
+      if(!validateOrder()) return;
+
+      const payload = {
+        customer: document.getElementById('name').value.trim(),
+        phone: document.getElementById('phone').value.trim(),
+        address: document.getElementById('address').value.trim(),
+        items: Object.values(cart).map(i => ({id:i.id, name:i.name, qty:i.qty, price:i.price})),
+        paymethod: document.querySelector('input[name=pay]:checked').value,
+        totalRaw: calculateTotal()
+      };
+
+      console.log('ORDER payload:', payload);
+
+      if(payload.paymethod === 'click'){
+        orderResult.innerHTML = '<strong>Click to‘loviga yo‘naltirilmoqda...</strong>';
+        // demo success simulation
+        setTimeout(()=>{
+          orderResult.innerHTML = '<strong>To‘lov muvaffaqiyatli amalga oshirildi. Buyurtma qabul qilindi.</strong>';
+          clearCart();
+        }, 1500);
+      } else if(payload.paymethod === 'cash'){
+        orderResult.innerHTML = '<strong>Buyurtma qabul qilindi!</strong> Kuryer yetkazib berilganda naqd to‘lovni qabul qiladi.';
+        clearCart();
+      } else {
+        orderResult.innerHTML = '<strong>Tanlanmagan to‘lov turi.</strong>';
+      }
+    }
+
+    function calculateTotal(){
+      return Object.values(cart).reduce((s,i)=> s + i.qty * i.price, 0);
+    }
+
+    document.getElementById('placeOrder').addEventListener('click', placeOrder);
+
+    // toast
+    function showToast(msg){
+      const el = document.createElement('div');
+      el.className = 'toast';
+      el.textContent = msg;
+      document.body.appendChild(el);
+      setTimeout(()=> el.style.opacity = '0.01', 2200);
+      setTimeout(()=> el.remove(), 2500);
+    }
+
+    // init
+    renderFullMenu();
+    updateCartDisplay();
+
+    // ------------- Notes for integration -------------
+    /*
+      Agar Click to'lovni haqiqiy bajarishni xohlasangiz:
+      1) Server tarafda Click API (merchant_id/secret_key) bilan order yaratish kerak.
+      2) Server Click ga so'rov yuboradi va Click to'lov URLini oladi.
+      3) Mijoz shu URL ga redirect qilinadi.
+      4) Callback yordamida to'lov holati tekshiriladi (IPN).
+
+      Agar hohlasangiz, men Node/Express yoki PHP server kodi yozib beraman — API ma'lumotlaringizni yuboring.
+    */
+  </script>
+</body>
+</html>
